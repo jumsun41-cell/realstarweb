@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        별 진화 시뮬레이터
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>
+
+            별 진화 시뮬레이터
+
+        </h1>
+
+        <form method="POST">
+
+            <label>
+
+                별 질량
+                (태양질량)
+
+            </label>
+
+            <br>
+
+            <input
+
+                type="range"
+
+                min="1"
+
+                max="30"
+
+                step="0.1"
+
+                value="{{ mass }}"
+
+                name="mass"
+
+                oninput="massValue.innerText=this.value"
+            >
+
+            <span id="massValue">
+
+                {{ mass }}
+
+            </span>
+
+            <br><br>
+
+            <button type="submit">
+
+                시뮬레이션 시작
+
+            </button>
+
+        </form>
+
+
+        <!-- 전체 시뮬레이션 영역 -->
+
+        <div class="simulation-container">
+
+
+            <!-- 별 영역 -->
+
+            <div class="simulation-area">
+
+                <div id="star"></div>
+
+            </div>
+
+
+            <!-- 설명 영역 -->
+
+            <div class="info">
+
+                <h2 id="stage-name"></h2>
+
+                <p id="time"></p>
+
+                <p id="temp"></p>
+
+                <p id="description"></p>
+
+            </div>
+
+
+            <!-- 핵융합 영역 -->
+
+            <div class="fusion-area">
+
+                <h2>
+
+                    핵융합 반응
+
+                </h2>
+
+                <div id="fusion-animation">
+
+                </div>
+
+                <p id="fusion-text">
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const stages =
+        {{ stages_data | tojson }};
+
+    </script>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+</body>
+
+</html>
